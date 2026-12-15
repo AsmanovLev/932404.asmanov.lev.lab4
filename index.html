@@ -4,103 +4,96 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>Лев Асманов — языковой энтузиаст</title>
+    <link rel="stylesheet" href="style.css" />
     <style>
-      body {
-        margin: 0;
-        font-family: Arial, Helvetica, sans-serif;
-        line-height: 1.5;
-        background: #ffffff;
-        color: #0b3b3b;
-      }
-      header,
-      main,
-      footer {
-        max-width: 860px;
-        margin: 0 auto;
-        padding: 0 1rem;
-      }
-      header {
-        padding-top: 2rem;
-      }
-      h1,
-      h2 {
-        color: #0b7d7d;
-      }
-      img {
-        border-radius: 50%;
-      }
-      aside {
-        background: #e6f7f7;
-        padding: 1rem;
-        border-radius: 8px;
-        margin: 1.5rem 0;
-      }
-      footer {
-        padding: 2rem 1rem;
-        color: #3f6161;
+      /* Одно правило во внутреннем блоке: выравнивание списка навыков */
+      #skills ul {
+        padding-left: 1.15rem;
       }
     </style>
   </head>
   <body>
-    <header>
-      <img
-        src="https://avatars.githubusercontent.com/u/81736315?v=4"
-        alt="Фотография Льва Асманова"
-        width="120"
-        height="120"
-      />
-      <h1>Лев Асманов</h1>
-      <p>Студент ИПМКН ТГУ, языковой энтузиаст и переводчик</p>
-    </header>
+    <div class="page">
+      <header class="chunky-bar">
+        <div class="profile-3d">
+          <div class="profile-card">
+            <div class="avatar-box">
+              <img
+                class="avatar"
+                src="https://avatars.githubusercontent.com/u/81736315?v=4"
+                alt="Фотография Льва Асманова"
+                width="96"
+                height="96"
+              />
+              <span class="level-badge">A1</span>
+            </div>
+            <div class="tag-wrap">
+              <h1 class="site-title">Лев Асманов</h1>
+              <p class="muted">
+                <span class="tag">ИПМКН · ТГУ</span>
+                <span class="tag">языковой энтузиаст</span>
+              </p>
+            </div>
+          </div>
+        </div>
+        <button class="theme-toggle" id="theme-toggle" type="button">Тёмная тема</button>
+      </header>
 
-    <main>
-      <section id="skills">
-        <h2>Навыки</h2>
-        <ul>
-          <li>Изучение иностранных языков: немецкий (A1), китайский (A1)</li>
-          <li>Перевод текстов и работа со словарями</li>
-          <li>Межкультурная коммуникация</li>
-          <li>Ведение языковых заметок и конспектов</li>
-        </ul>
-      </section>
+      <main>
+        <section class="prism-stage" aria-label="Блоки: навыки, проекты, язык, который учу сейчас">
+          <div class="prism" id="prism">
+            <article class="prism-face card" id="skills" aria-labelledby="skills-title">
+              <h2 class="section-title" id="skills-title">Навыки</h2>
+              <ul>
+                <li>Изучение иностранных языков: немецкий (A1), китайский (A1)</li>
+                <li>Перевод текстов и работа со словарями</li>
+                <li>Межкультурная коммуникация</li>
+                <li>Ведение языковых заметок и конспектов</li>
+              </ul>
+            </article>
 
-      <section id="projects">
-        <h2>Проекты</h2>
-        <ol>
-          <li>Языковой дневник: заметки по немецкому и китайскому</li>
-          <li>Перевод коротких технических статей</li>
-          <li>Карточки для заучивания слов (немецкий, китайский)</li>
-          <li>Мини-глоссарий бытовых фраз на трёх языках</li>
-        </ol>
-      </section>
+            <article class="prism-face card" id="projects" aria-labelledby="projects-title">
+              <h2 class="section-title" id="projects-title">Проекты</h2>
+              <ol>
+                <li>Языковой дневник: заметки по немецкому и китайскому</li>
+                <li>Перевод коротких технических статей</li>
+                <li>Карточки для заучивания слов (немецкий, китайский)</li>
+                <li>Мини-глоссарий бытовых фраз на трёх языках</li>
+              </ol>
+            </article>
 
-      <aside>
-        <h2>Язык, который учу сейчас</h2>
-        <p>Немецкий и китайский — оба на уровне A1, беру их в работу.</p>
-      </aside>
+            <article class="prism-face card" id="current-language">
+              <h2 class="section-title">Язык, который учу сейчас</h2>
+              <p class="muted">Немецкий и китайский — оба на уровне A1, беру их в работу.</p>
+            </article>
+          </div>
 
-      <section id="feedback">
-        <h2>Обратная связь</h2>
-        <form action="#" method="post">
-          <p>
-            <label for="name">Имя</label><br />
+          <div class="prism-controls">
+            <button class="arrow" id="prism-up" type="button" aria-label="Предыдущий блок">▲</button>
+            <span class="prism-label" id="prism-label" aria-live="polite">Навыки 1/3</span>
+            <button class="arrow" id="prism-down" type="button" aria-label="Следующий блок">▼</button>
+          </div>
+        </section>
+
+        <h2 class="section-title" id="feedback-title">Обратная связь</h2>
+        <section id="feedback" aria-labelledby="feedback-title">
+          <form action="#" method="post" style="display: flex; flex-direction: column; gap: 0.75rem">
+            <label for="name">Имя</label>
             <input id="name" type="text" name="name" placeholder="Как к вам обращаться?" />
-          </p>
-          <p>
-            <label for="email">Email</label><br />
+            <label for="email">Email</label>
             <input id="email" type="email" name="email" placeholder="you@example.com" />
-          </p>
-          <p>
-            <label for="message">Сообщение</label><br />
+            <label for="message">Сообщение</label>
             <textarea id="message" name="message" placeholder="Ваш вопрос или предложение"></textarea>
-          </p>
-          <p><button type="submit">Отправить</button></p>
-        </form>
-      </section>
-    </main>
+            <button type="submit">Отправить</button>
+          </form>
+        </section>
+      </main>
 
-    <footer>
-      <p>© 2026 Лев Асманов</p>
-    </footer>
+      <footer>
+        <p>© 2026 Лев Асманов · <a href="#skills-title">Навыки</a></p>
+      </footer>
+    </div>
+
+    <script src="script.js"></script>
   </body>
 </html>
