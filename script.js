@@ -31,3 +31,16 @@ document.getElementById("prism-up").addEventListener("click", () => showFace(ang
 document.getElementById("prism-down").addEventListener("click", () => showFace(angleIndex + 1));
 
 showFace(0);
+
+/* ЛР3: аудио-иконка — озвучка фразы недели (Web Speech API) */
+const speakBtn = document.getElementById("speak-phrase");
+
+if (speakBtn) {
+  speakBtn.addEventListener("click", () => {
+    const phrase = document.querySelector("#phrase blockquote[lang='de']").textContent;
+    const utterance = new SpeechSynthesisUtterance(phrase);
+    utterance.lang = "de-DE";
+    speechSynthesis.cancel();
+    speechSynthesis.speak(utterance);
+  });
+}
